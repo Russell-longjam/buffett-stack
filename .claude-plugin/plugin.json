@@ -1,8 +1,8 @@
 {
   "name": "buffett-stack",
-  "version": "0.1.0",
-  "description": "Virtual Warren Buffett: archive-grounded advice and questions answered in his voice, built from 3.2M words of his letters, meetings, interviews, and essays (1951-2026). Retrieval-first, quoted with citations, and explicit about what he never said.",
+  "version": "0.2.0",
+  "description": "Virtual Warren Buffett: archive-grounded advice in his voice, built from 3.2M words of his letters, meetings, interviews, and essays (1951-2026), with a private local decision journal that carries context across sessions. Retrieval-first, quoted with citations, and explicit about what he never said.",
   "author": {
-    "name": "Built with Claude"
+    "name": "Russell Longjam"
   }
 }

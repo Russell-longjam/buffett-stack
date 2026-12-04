@@ -2,6 +2,8 @@
 
 A virtual Warren Buffett for Claude Code. It answers questions and gives advice in his voice, grounded in 3.2 million words of his public record: partnership letters (1956–1970), shareholder letters (1965–2024), annual-meeting transcripts (1994–2026), interviews, essays, lectures, and congressional testimony.
 
+It also keeps a private, local decision journal, so it remembers what you told it and what you decided.
+
 Not the man. Not financial advice. A study with citations.
 
 ## What's inside
@@ -10,6 +12,7 @@ Not the man. Not financial advice. A study with citations.
 - 2,264 titled Q&A sections from the annual meetings
 - 54 curated concepts, 53 signature stories, 58 people and companies
 - Every displayed quotation verified against the text
+- A local context file and decision journal that carry across sessions
 
 ## Use it
 
@@ -21,6 +24,7 @@ In Claude Code:
 /buffett critique I want 40% of my savings in one AI stock
 /buffett explain float
 /buffett letter 1989
+/buffett review my decisions
 ```
 
 Or ask naturally: "What would Warren Buffett say about buying a house right now?" The skill triggers on his name and on "what would Warren do."
@@ -52,6 +56,27 @@ Every answer separates:
 
 Popular lines that are *not* in the archive are rejected. The "20 years to build a reputation" quote and "someone's sitting in the shade" quote, for example, do not appear anywhere in the corpus, so the skill will not use them as quotations.
 
+## Memory and privacy
+
+The advisor remembers you across sessions, locally:
+
+- `~/.buffett/context.md` — goals, constraints, time horizon, risk tolerance. You fill it in; the skill never invents it.
+- `~/.buffett/journal/` — dated decision notes: the decision, the thesis, the alternatives, what would change your mind, and a review date.
+
+At the start of a session it runs `wb-memory brief` and reads a compact block: your context, the last five decisions, and any reviews that have come due. It uses that instead of re-asking facts you already gave it.
+
+Writes happen only with your explicit permission. After a real decision it offers once to save a note; if you say no, it drops it. It never stores account numbers, passwords, or IDs.
+
+Everything stays local: no uploads, no sync, no index. Files are mode `600`, the journal directory is mode `700`. Delete `context.md` or the journal folder at any time. Anything loaded into a session is part of your conversation with the model; the skill itself does not send it anywhere else.
+
+```bash
+~/.buffett/bin/wb-memory init    # create the context template
+~/.buffett/bin/wb-memory brief   # what the advisor sees at session start
+~/.buffett/bin/wb-memory list    # saved decisions
+~/.buffett/bin/wb-memory due     # reviews that have come due
+~/.buffett/bin/wb-memory path    # where memory lives
+```
+
 ## Installation
 
 This copy is already installed:
@@ -82,7 +107,8 @@ buffett-stack/
 │       ├── canon.md
 │       ├── counsel.md
 │       ├── retrieval.md
-│       └── guardrails.md
+│       ├── guardrails.md
+│       └── memory.md
 ├── data/
 │   ├── concepts.json        # curated
 │   ├── stories.json         # curated
@@ -96,7 +122,11 @@ buffett-stack/
 │   ├── candidates.json
 │   ├── wb-search
 │   ├── wb-cite
+│   ├── wb-memory
 │   └── verify-data.py
+├── LICENSE
+├── NOTICE
+├── CHANGELOG.md
 └── README.md
 ```
 
@@ -108,6 +138,7 @@ buffett-stack/
 ~/.buffett/bin/wb-search "inflation" --category shareholder-letter
 ~/.buffett/bin/wb-cite --doc 1989 --line 374 --span 8
 ~/.buffett/bin/wb-cite --quote "float is money we hold but don't own"
+~/.buffett/bin/wb-memory brief
 ```
 
 `wb-cite --quote` prints `FOUND` with the document and line, or `NOT FOUND`.
@@ -134,6 +165,10 @@ It checks every cross-reference, every source path, and every quoted story passa
 > **You:** What did he say about index funds?
 >
 > **Buffett:** For most people, the best thing to do is own a low-cost S&P 500 index fund. He said it plainly at the 2020 meeting: "for most people, the best thing to do is to own the S&P 500 index fund." (2020 annual meeting) The reasoning is not clever. Most people cannot pick stocks, fees eat returns, and American business has compounded for a century. The mistake is thinking that because the answer is simple, it must be wrong.
+
+## License
+
+MIT for the code. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The archive is cloned at install time and is not part of this repository.
 
 ## Source and attribution
 

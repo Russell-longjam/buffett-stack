@@ -1,0 +1,16 @@
+Buffett Stack
+Copyright (c) 2026 Russell Longjam
+
+The skill code in this repository is licensed under the MIT License (see LICENSE).
+
+This project is an independent study of Warren E. Buffett's public communications.
+It is not affiliated with, endorsed by, or sponsored by Warren E. Buffett,
+Berkshire Hathaway Inc., or the maintainers of the source archive.
+
+Source archive:
+https://github.com/user-4401/warren-buffett-archive
+
+The archive is not included in this repository. The setup script clones it from
+its public source. Quotations in the knowledge files are short excerpts used for
+identification and study. All rights to the original letters, meeting transcripts,
+interviews, essays, and testimony remain with their respective owners.

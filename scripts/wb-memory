@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Local memory for the Buffett advisor: context, decision journal, and reviews."""
+import argparse
+import datetime
+import os
+import re
+import sys
+
+TEMPLATE = """# My context
+
+> Private and local. The advisor reads this at the start of a session.
+> Write only what you want it to know. Never put account numbers, passwords, or IDs here.
+
+## Goals
+-
+
+## Constraints
+- Time horizon:
+- Risk I can tolerate:
+- Money I cannot afford to lose:
+
+## Current situation
+-
+
+## Preferences
+-
+"""
+
+
+def home():
+    return os.environ.get('WB_HOME', os.path.expanduser('~/.buffett'))
+
+
+def paths():
+    h = home()
+    return h, os.path.join(h, 'context.md'), os.path.join(h, 'journal')
+
+
+def ensure_dirs():
+    h, c, j = paths()
+    os.makedirs(j, mode=0o700, exist_ok=True)
+    try:
+        os.chmod(j, 0o700)
+    except OSError:
+        pass
+    return h, c, j
+
+
+def read_context(c):
+    if not os.path.exists(c):
+        return ''
+    with open(c, encoding='utf-8') as f:
+        return f.read().strip()
+
+
+def parse_entry(path):
+    with open(path, encoding='utf-8') as f:
+        text = f.read()
+    meta, body = {}, text
+    m = re.match(r'^---\s*\n(.*?)\n---\s*\n(.*)$', text, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip().strip('"')
+        body = m.group(2)
+    title = meta.get('title') or next(
+        (ln.lstrip('# ').strip() for ln in body.splitlines() if ln.strip()), os.path.basename(path))
+    return meta, body.strip(), title
+
+
+def entries(j):
+    out = []
+    if not os.path.isdir(j):
+        return out
+    for fn in sorted(os.listdir(j)):
+        if fn.endswith('.md'):
+            p = os.path.join(j, fn)
+            meta, body, title = parse_entry(p)
+            out.append({'file': fn, 'path': p, 'meta': meta, 'body': body, 'title': title})
+    return out
+
+
+def first_field(body, label):
+    for line in body.splitlines():
+        s = line.strip().lstrip('*# ').strip()
+        if s.lower().startswith(label.lower() + ':'):
+            return s.split(':', 1)[1].strip().strip('*').strip()[:240]
+    return ''
+
+
+def first_line(body):
+    for line in body.splitlines():
+        s = line.strip()
+        if s:
+            return s.lstrip('*# ').strip()[:240]
+    return ''
+
+
+def due_entries(items, today=None):
+    today = today or datetime.date.today().isoformat()
+    out = []
+    for e in items:
+        review = e['meta'].get('review', '')
+        status = e['meta'].get('status', '')
+        if review and review <= today and status != 'reviewed':
+            out.append(e)
+    return out
+
+
+def cmd_init(args):
+    _, c, _ = ensure_dirs()
+    if os.path.exists(c):
+        print(f"Context already exists: {c}")
+        return
+    with open(c, 'w', encoding='utf-8') as f:
+        f.write(TEMPLATE)
+    os.chmod(c, 0o600)
+    print(f"Created {c} (mode 600). Edit it with what you want the advisor to know.")
+
+
+TRIVIAL = {'time horizon:', 'risk i can tolerate:', 'money i cannot afford to lose:'}
+
+
+def context_meaningful(ctx):
+    for line in ctx.splitlines():
+        s = line.strip()
+        if not s or s.startswith('#') or s.startswith('>'):
+            continue
+        if s == '-':
+            continue
+        if s.startswith('- '):
+            rest = s[2:].strip()
+            if not rest or rest.lower() in TRIVIAL:
+                continue
+            return True
+        return True
+    return False
+
+
+def cmd_brief(args):
+    _, c, j = paths()
+    ctx = read_context(c)
+    items = entries(j)
+    due = due_entries(items)
+    has_ctx = bool(ctx) and context_meaningful(ctx)
+    if not has_ctx and not items and not due:
+        print('(memory empty)')
+        return
+    if has_ctx:
+        print('=== CONTEXT ===')
+        print(ctx)
+    if items:
+        print('\n=== RECENT DECISIONS ===')
+        for e in items[-args.limit:]:
+            date = e['meta'].get('date', '?')
+            review = e['meta'].get('review', '')
+            line = first_field(e['body'], 'Decision') or first_line(e['body'])
+            suffix = f" (review {review})" if review else ''
+            print(f"- {date} {e['title']}{suffix}" + (f": {line}" if line else ''))
+    if due:
+        print('\n=== REVIEWS DUE ===')
+        for e in due:
+            print(f"- {e['meta'].get('date', '?')} {e['title']} (review {e['meta'].get('review')})")
+    print('\n=== END MEMORY ===')
+
+
+def cmd_list(args):
+    _, _, j = paths()
+    items = entries(j)
+    if not items:
+        print('(no decisions saved)')
+        return
+    for e in items[-args.limit:]:
+        date = e['meta'].get('date', '?')
+        review = e['meta'].get('review', '')
+        status = e['meta'].get('status', 'open')
+        print(f"{date}  {e['title']}  [{status}]" + (f"  review {review}" if review else ''))
+        print(f"  {e['path']}")
+
+
+def cmd_due(args):
+    _, _, j = paths()
+    due = due_entries(entries(j), args.date)
+    if not due:
+        print('(nothing due)')
+        return
+    for e in due:
+        print(f"{e['meta'].get('review')}  {e['title']}  ({e['path']})")
+
+
+def cmd_add(args):
+    _, _, j = ensure_dirs()
+    date = args.date or datetime.date.today().isoformat()
+    slug = re.sub(r'[^a-z0-9]+', '-', args.title.lower()).strip('-')[:60] or 'decision'
+    fn = f"{date}-{slug}.md"
+    p = os.path.join(j, fn)
+    n = 2
+    while os.path.exists(p):
+        fn = f"{date}-{slug}-{n}.md"
+        p = os.path.join(j, fn)
+        n += 1
+    title = args.title.replace('"', '\\"')
+    body = f"""---
+date: {date}
+title: "{title}"
+review: {args.review or ''}
+status: open
+---
+
+# {args.title}
+
+**Decision:** {args.decision}
+
+**Thesis:** {args.thesis or ''}
+
+**Alternatives considered:** {args.alternatives or ''}
+
+**What would change my mind:** {args.change or ''}
+"""
+    if args.body_file:
+        with open(args.body_file, encoding='utf-8') as f:
+            extra = f.read().strip()
+        body += '\n' + extra + '\n'
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(body)
+    os.chmod(p, 0o600)
+    print(f"Saved {p}")
+
+
+def cmd_path(args):
+    h, c, j = paths()
+    print(f"home:     {h}")
+    print(f"context:  {c}")
+    print(f"journal:  {j}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Local memory for the Buffett advisor.')
+    sub = ap.add_subparsers(dest='cmd', required=True)
+
+    p = sub.add_parser('init', help='create the context file template')
+    p.set_defaults(func=cmd_init)
+
+    p = sub.add_parser('brief', help='compact memory block for session start')
+    p.add_argument('--limit', type=int, default=5)
+    p.set_defaults(func=cmd_brief)
+
+    p = sub.add_parser('list', help='list saved decisions')
+    p.add_argument('--limit', type=int, default=50)
+    p.set_defaults(func=cmd_list)
+
+    p = sub.add_parser('due', help='list decisions whose review date has arrived')
+    p.add_argument('--date', help='YYYY-MM-DD (default today)')
+    p.set_defaults(func=cmd_due)
+
+    p = sub.add_parser('add', help='save a decision note (only with the user\'s permission)')
+    p.add_argument('--title', required=True)
+    p.add_argument('--decision', required=True)
+    p.add_argument('--thesis', default='')
+    p.add_argument('--alternatives', default='')
+    p.add_argument('--change', default='')
+    p.add_argument('--review', default='')
+    p.add_argument('--date', default='')
+    p.add_argument('--body-file', default='')
+    p.set_defaults(func=cmd_add)
+
+    p = sub.add_parser('path', help='show where memory lives')
+    p.set_defaults(func=cmd_path)
+
+    args = ap.parse_args()
+    args.func(args)
+
+
+if __name__ == '__main__':
+    main()
