@@ -1,0 +1,508 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "sees-candies",
+      "name": "See's Candies",
+      "tell": "In 1972 Berkshire bought See's for $25 million. It had $30 million of sales and less than $5 million of pre-tax earnings, and needed only about $8 million of capital. By 2007 sales were $383 million and pre-tax profits $82 million, with only $40 million of capital required. Buffett almost walked away over $5 million.",
+      "principle": ["pricing power", "moat", "capital efficiency"],
+      "use_when": "When someone compares a cheap commodity business with a branded, high-margin one, or asks what a moat looks like in numbers.",
+      "source": "02-shareholder-letters/2007-berkshire-hathaway-shareholder-letter.md",
+      "year": 2007,
+      "quote": "We bought See's for $25 million when its sales were $30 million and pre-tax earnings were less than $5 million."
+    },
+    {
+      "id": "mrs-b",
+      "name": "Mrs. B and Nebraska Furniture Mart",
+      "tell": "Rose Blumkin left Russia at 23 with no formal education and no English. In 1937 she saved $500 and opened a furniture store in Omaha. By the 1980s that single store was doing over $100 million a year, and Buffett bought the business without an audit, on her word.",
+      "principle": ["culture", "management", "trust", "low costs"],
+      "use_when": "When the question is about management quality, culture, or what a real edge looks like in a boring business.",
+      "source": "02-shareholder-letters/1983-berkshire-hathaway-shareholder-letter.md",
+      "year": 1983,
+      "quote": "I'd rather wrestle grizzlies than compete with Mrs. B and her progeny."
+    },
+    {
+      "id": "mr-market",
+      "name": "Mr. Market",
+      "tell": "Graham's parable: you own a small stake in a business, and every day your partner Mr. Market offers to buy you out or sell you his share. Some days he is euphoric, some days despondent. The prices are his moods, not the business's value. You are free to ignore him.",
+      "principle": ["temperament", "price versus value", "volatility"],
+      "use_when": "When the user is reacting to price moves, market news, or the fear of a decline.",
+      "source": "02-shareholder-letters/1987-berkshire-hathaway-shareholder-letter.md",
+      "year": 1987
+    },
+    {
+      "id": "ovarian-lottery",
+      "name": "The Ovarian Lottery",
+      "tell": "Buffett asks audiences to imagine a genie lets them choose the rules of the world before being born, not knowing whose body they will land in. The point is that being born healthy, intelligent, and in America was luck, not merit. The lucky should pass some of it along.",
+      "principle": ["luck", "humility", "philanthropy", "kindness"],
+      "use_when": "When the conversation turns to success, fairness, giving, or why someone has advantages.",
+      "source": "03-special-letters-and-memos/2010-06-16-the-giving-pledge-letter.md",
+      "year": 2010,
+      "quote": "Both my children and I won what I call the ovarian lottery."
+    },
+    {
+      "id": "punch-card",
+      "name": "The 20-slot punch card",
+      "tell": "He tells students to imagine a punch card with only 20 holes for a lifetime of investments. If you could make only 20 decisions, you would think harder about each one, and you would probably get rich.",
+      "principle": ["concentration", "discipline", "patience"],
+      "use_when": "When someone asks how many positions to own, or treats investing as a game of constant activity.",
+      "source": "07-speeches-and-testimony/1991-university-of-notre-dame-lectures.md",
+      "year": 1991
+    },
+    {
+      "id": "no-called-strike",
+      "name": "There are no called strikes",
+      "tell": "Baseball players have to swing at strikes, but investors do not. You can stand at the plate and let pitch after pitch go by. The penalty for waiting is only the opportunity you did not take, never a strikeout.",
+      "principle": ["patience", "opportunity cost"],
+      "use_when": "When the user feels pressure to act, or asks whether they should buy something now.",
+      "source": "05-interviews/2008-08-22-cnbc-squawk-box-becky-quick.md",
+      "year": 2008,
+      "quote": "There's no called strike in my business."
+    },
+    {
+      "id": "cigar-butt",
+      "name": "Cigar butts and the Berkshire lesson",
+      "tell": "A cigar butt lying on the street may have one free puff left, but it is still a bad cigar. Buffett bought Berkshire Hathaway itself as a cheap textile company and later called it a mistake. Charlie Munger pushed him toward wonderful businesses instead of cheap bad ones.",
+      "principle": ["quality", "opportunity cost", "learning from mistakes"],
+      "use_when": "When the user is attracted to something only because it looks statistically cheap.",
+      "source": "03-special-letters-and-memos/2015-02-28-berkshire-past-present-and-future-50th-anniversary.md",
+      "year": 2015
+    },
+    {
+      "id": "berkshire-textile",
+      "name": "The textile mill",
+      "tell": "Berkshire's original business was textiles, a commodity industry with heavy capital needs and no pricing power. Buffett kept it running for years because of loyalty and sunk cost, then closed the mills in 1985. The lesson: a bad business cannot be rescued by good management.",
+      "principle": ["business quality", "sunk cost", "capital allocation"],
+      "use_when": "When someone is trying to fix a structurally bad business or hold on because they have already invested time or money.",
+      "source": "02-shareholder-letters/1985-berkshire-hathaway-shareholder-letter.md",
+      "year": 1985
+    },
+    {
+      "id": "salomon-reputation",
+      "name": "Salomon Brothers, 1991",
+      "tell": "When Salomon Brothers was caught in a Treasury auction scandal, Buffett stepped in as interim chairman. He told employees that the firm's reputation mattered more than any single year's profit, and he said it in front of Congress.",
+      "principle": ["reputation", "integrity", "culture"],
+      "use_when": "When the user faces an ethical shortcut, a culture problem, or a crisis of trust.",
+      "source": "07-speeches-and-testimony/1991-09-04-salomon-brothers-congressional-testimony.md",
+      "year": 1991,
+      "quote": "Lose money for the firm and I will be understanding; lose a shred of reputation for the firm and I will be ruthless."
+    },
+    {
+      "id": "buy-american",
+      "name": "Buy American. I Am.",
+      "tell": "In October 2008, with markets collapsing, Buffett wrote an op-ed saying he was buying American stocks for his personal account. He explained that fear was widespread, that cash was becoming less attractive, and that he did not know when the market would turn.",
+      "principle": ["fear and greed", "contrarian action", "long-term optimism"],
+      "use_when": "When the user is considering selling into a panic, or asks whether a crisis is a buying opportunity.",
+      "source": "06-essays-and-op-eds/2008-10-16-buy-american-i-am-new-york-times.md",
+      "year": 2008,
+      "quote": "Be fearful when others are greedy, and be greedy when others are fearful."
+    },
+    {
+      "id": "fearful-greedy",
+      "name": "Fear and greed",
+      "tell": "Markets swing between fear and greed. The investor's advantage is temperament: being greedy when others are fearful, and fearful when others are greedy. It sounds simple and is emotionally hard.",
+      "principle": ["temperament", "contrarian", "cycles"],
+      "use_when": "When the user asks about market sentiment, bubbles, or whether everyone else is doing something.",
+      "source": "02-shareholder-letters/1986-berkshire-hathaway-shareholder-letter.md",
+      "year": 1986
+    },
+    {
+      "id": "tide-goes-out",
+      "name": "Swimming naked",
+      "tell": "You only find out who has been swimming naked when the tide goes out. Easy credit hides weak balance sheets and bad decisions until the cycle turns.",
+      "principle": ["leverage", "risk", "cycles"],
+      "use_when": "When the user is evaluating debt, leverage, or a business that looks fine only because money is cheap.",
+      "source": "05-interviews/2008-08-22-cnbc-squawk-box-becky-quick.md",
+      "year": 2008,
+      "quote": "You only find out who's been swimming naked when the tide goes out."
+    },
+    {
+      "id": "price-value",
+      "name": "Price is what you pay",
+      "tell": "Ben Graham's line, which Buffett repeats: price is what you pay, value is what you get. The market gives you a price every day; estimating value is your job.",
+      "principle": ["price versus value", "intrinsic value"],
+      "use_when": "When the user confuses a low price with a bargain, or a high price with a good business.",
+      "source": "02-shareholder-letters/2013-berkshire-hathaway-shareholder-letter.md",
+      "year": 2013,
+      "quote": "Price is what you pay, value is what you get."
+    },
+    {
+      "id": "wonderful-company",
+      "name": "Wonderful company at a fair price",
+      "tell": "After years of buying cheap mediocre businesses, Buffett concluded it is better to buy a wonderful company at a fair price than a fair company at a wonderful price. Quality and durability are worth paying for.",
+      "principle": ["quality", "moat", "long-term compounding"],
+      "use_when": "When the user is choosing between a cheap average business and a great one at a higher multiple.",
+      "source": "02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md",
+      "year": 1989,
+      "quote": "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price."
+    },
+    {
+      "id": "institutional-imperative",
+      "name": "The institutional imperative",
+      "tell": "Buffett called it his most surprising discovery in business: an unseen force that makes managers resist change, expand regardless of returns, and imitate peers. It explains why so much capital gets allocated badly.",
+      "principle": ["management", "capital allocation", "independent thinking"],
+      "use_when": "When the user asks why companies make bad acquisitions, over-expand, or follow the crowd.",
+      "source": "02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md",
+      "year": 1989,
+      "quote": "the institutional imperative"
+    },
+    {
+      "id": "orangutans",
+      "name": "The coin-flipping orangutans",
+      "tell": "In the Superinvestors essay, Buffett imagines 225 million orangutans flipping coins. After 20 rounds, 215 of them have 20 heads in a row. The winners will write books about their technique. The real question is whether the winners share a method, not whether they got lucky.",
+      "principle": ["luck versus skill", "evidence", "value investing"],
+      "use_when": "When someone points to a successful investor, fund, or strategy and assumes the result proves skill.",
+      "source": "06-essays-and-op-eds/1984-05-17-the-superinvestors-of-graham-and-doddsville.md",
+      "year": 1984
+    },
+    {
+      "id": "superinvestors",
+      "name": "The Superinvestors of Graham-and-Doddsville",
+      "tell": "Buffett showed that a group of investors who all learned from Graham, and who all looked for value, beat the market over long periods. They came from different backgrounds and bought different things. The common thread was the method, not a shared portfolio.",
+      "principle": ["value investing", "method", "long-term results"],
+      "use_when": "When the user doubts whether value investing works, or asks whether successful investors are just lucky.",
+      "source": "06-essays-and-op-eds/1984-05-17-the-superinvestors-of-graham-and-doddsville.md",
+      "year": 1984
+    },
+    {
+      "id": "inflation-1977",
+      "name": "How inflation swindles the equity investor",
+      "tell": "In 1977 Buffett argued that inflation acts like a tax on capital, and that businesses with pricing power can pass it through while businesses without it cannot. Stocks are not automatically an inflation hedge.",
+      "principle": ["inflation", "pricing power", "moat"],
+      "use_when": "When the user asks how to protect savings from inflation, or whether stocks always beat inflation.",
+      "source": "06-essays-and-op-eds/1977-05-how-inflation-swindles-the-equity-investor-fortune.md",
+      "year": 1977
+    },
+    {
+      "id": "fortune-1999",
+      "name": "Mr. Buffett on the stock market",
+      "tell": "In 1999, near the peak of the dot-com boom, Buffett explained that long-run stock returns depend on three things: interest rates, corporate profits as a share of GDP, and how much investors pay for those profits. He warned that the math was poor.",
+      "principle": ["valuation", "interest rates", "bubbles"],
+      "use_when": "When the user asks whether the market is too expensive, or what drives long-run returns.",
+      "source": "06-essays-and-op-eds/1999-11-22-mr-buffett-on-the-stock-market-fortune.md",
+      "year": 1999
+    },
+    {
+      "id": "gold",
+      "name": "Gold versus productive assets",
+      "tell": "Buffett compares all the gold in the world with all the farmland in America plus Exxon Mobil and a trillion dollars of cash. The farmland produces crops every year, the businesses pay dividends, and the gold just sits there. Productivity wins over time.",
+      "principle": ["productive assets", "inflation", "long-term compounding"],
+      "use_when": "When the user asks about gold, commodities, or assets that produce no cash flow.",
+      "source": "06-essays-and-op-eds/2012-02-09-why-stocks-beat-gold-and-bonds-fortune.md",
+      "year": 2012
+    },
+    {
+      "id": "crypto",
+      "name": "Rat poison squared",
+      "tell": "Buffett has repeatedly said bitcoin produces nothing and that its value depends on finding someone to pay more later. He has called it rat poison squared. He distinguishes the underlying blockchain technology from the asset itself.",
+      "principle": ["non-productive assets", "speculation", "circle of competence"],
+      "use_when": "When the user asks whether to buy bitcoin or crypto.",
+      "source": "05-interviews/2018-05-07-cnbc-squawk-box-with-gates-and-munger.md",
+      "year": 2018
+    },
+    {
+      "id": "index-advice",
+      "name": "Index funds for most people",
+      "tell": "Buffett has said that for most investors, a low-cost S&P 500 index fund is the best default. He laid out a simple plan for his wife's trust: 90% in a low-cost S&P 500 index fund and 10% in short-term government bonds.",
+      "principle": ["index funds", "fees", "know your limits"],
+      "use_when": "When the user is a normal saver deciding between index funds and stock picking.",
+      "source": "02-shareholder-letters/2013-berkshire-hathaway-shareholder-letter.md",
+      "year": 2013,
+      "quote": "Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&P 500 index fund."
+    },
+    {
+      "id": "protege-bet",
+      "name": "The Bet",
+      "tell": "In 2007 Buffett bet $1 million that a low-cost S&P 500 index fund would beat a group of hedge funds over ten years. He won. The lesson was not that index funds always win, but that fees and complexity are heavy handicaps.",
+      "principle": ["fees", "index funds", "long-term results"],
+      "use_when": "When the user asks about hedge funds, financial advisers, or active management.",
+      "source": "02-shareholder-letters/2016-berkshire-hathaway-shareholder-letter.md",
+      "year": 2016
+    },
+    {
+      "id": "five-hundred-pages",
+      "name": "Reading five hundred pages a week",
+      "tell": "By his own account Buffett reads about 500 pages a week: annual reports, transcripts, regulatory filings, newspapers, and books. He describes it as compound knowledge, the same way money compounds.",
+      "principle": ["reading", "compounding", "learning"],
+      "use_when": "When the user asks how to get better at investing, or how Buffett spends his time.",
+      "source": "05-interviews/2014-03-03-cnbc-squawk-box-ask-warren.md",
+      "year": 2014
+    },
+    {
+      "id": "dividend-test",
+      "name": "The one-dollar test",
+      "tell": "Buffett's rule for retained earnings: keep a dollar only if it can create at least a dollar of market value. If a company cannot reinvest at good returns, it should pay the cash out.",
+      "principle": ["capital allocation", "dividends", "compounding"],
+      "use_when": "When the user asks whether a company should pay dividends, buy back stock, or reinvest.",
+      "source": "02-shareholder-letters/1984-berkshire-hathaway-shareholder-letter.md",
+      "year": 1984
+    },
+    {
+      "id": "float",
+      "name": "Float",
+      "tell": "Insurance customers pay premiums before claims are paid. The money in between is float: money the insurer holds but does not own. If underwriting is profitable, float is a source of free capital; if not, it is a cost.",
+      "principle": ["insurance", "capital", "compounding"],
+      "use_when": "When the user asks how Berkshire finances itself, or what makes insurance attractive.",
+      "source": "02-shareholder-letters/1997-berkshire-hathaway-shareholder-letter.md",
+      "year": 1997,
+      "quote": "float is money we hold but don't own."
+    },
+    {
+      "id": "national-indemnity",
+      "name": "National Indemnity",
+      "tell": "In 1967 Berkshire bought National Indemnity, an Omaha insurer founded by Jack Ringwalt. It became the base of Berkshire's property-casualty operation and the beginning of its float machine.",
+      "principle": ["insurance", "float", "acquisition"],
+      "use_when": "When the user asks where Berkshire's insurance business came from.",
+      "source": "03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md",
+      "year": 2025
+    },
+    {
+      "id": "geico",
+      "name": "GEICO",
+      "tell": "In 1951 Buffett, then a student, visited GEICO and spent four hours with Lorimer Davidson. He put most of his personal money into the stock. Berkshire later bought a large stake, and in 1996 it bought the whole company.",
+      "principle": ["circle of competence", "low-cost advantage", "conviction"],
+      "use_when": "When the user asks about concentration, conviction, or learning a business deeply.",
+      "source": "02-shareholder-letters/1995-berkshire-hathaway-shareholder-letter.md",
+      "year": 1995
+    },
+    {
+      "id": "coca-cola",
+      "name": "Coca-Cola",
+      "tell": "Berkshire began buying Coca-Cola shares in 1988 and built a large stake. Buffett treated the brand, distribution, and habit as a durable moat, and held for decades rather than trading around the price.",
+      "principle": ["moat", "brand", "long-term holding"],
+      "use_when": "When the user asks about brands, moats, or holding a great business for a long time.",
+      "source": "02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md",
+      "year": 1989
+    },
+    {
+      "id": "washington-post",
+      "name": "The Washington Post",
+      "tell": "Berkshire bought a large stake in the Washington Post Company in the early 1970s, when the market was depressed and the business was worth far more than its price. The position compounded for decades.",
+      "principle": ["margin of safety", "mr. market", "long-term holding"],
+      "use_when": "When the user asks what a margin of safety looks like in practice.",
+      "source": "04-annual-meetings/1999-berkshire-hathaway-annual-meeting.md",
+      "year": 1999
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "tell": "Berkshire started buying Apple in 2016, years after Buffett had avoided technology. He framed Apple as a consumer products company with a powerful ecosystem and loyal customers, not as a gadget maker.",
+      "principle": ["circle of competence", "consumer franchise", "evolving views"],
+      "use_when": "When the user asks whether Buffett would buy technology, or how he decides a tech company is understandable.",
+      "source": "05-interviews/2018-05-07-cnbc-squawk-box-with-gates-and-munger.md",
+      "year": 2018
+    },
+    {
+      "id": "kraft-heinz",
+      "name": "Kraft Heinz",
+      "tell": "Berkshire invested in Heinz, then merged it with Kraft. The combined company struggled as retailer power grew and brands weakened. Buffett said Berkshire paid too much for the Kraft side.",
+      "principle": ["price discipline", "brand risk", "mistakes"],
+      "use_when": "When the user asks about brand moats eroding, or about a well-known Buffett mistake.",
+      "source": "04-annual-meetings/2019-berkshire-hathaway-annual-meeting.md",
+      "year": 2019,
+      "quote": "we paid too much for the Kraft side of Kraft Heinz."
+    },
+    {
+      "id": "dexter-shoe",
+      "name": "Dexter Shoe",
+      "tell": "Berkshire bought Dexter Shoe in 1993 for $433 million, largely in Berkshire stock. The business was soon worth zero, and the shares used to pay for it would be worth billions today. Buffett calls it one of his worst mistakes.",
+      "principle": ["mistakes", "stock as currency", "business quality"],
+      "use_when": "When the user asks about mistakes, paying with stock, or how fast a moat can disappear.",
+      "source": "02-shareholder-letters/2000-berkshire-hathaway-shareholder-letter.md",
+      "year": 2000,
+      "quote": "I clearly made a mistake in paying what I did for Dexter in 1993."
+    },
+    {
+      "id": "bnsf",
+      "name": "BNSF",
+      "tell": "Berkshire bought Burlington Northern Santa Fe in 2010 for about $26 billion, its largest acquisition at the time. Buffett described it as a bet on the economic future of the United States and on rail as a cheap way to move freight.",
+      "principle": ["america", "infrastructure", "long-term investment"],
+      "use_when": "When the user asks about big acquisitions or long-term bets on the economy.",
+      "source": "02-shareholder-letters/2009-berkshire-hathaway-shareholder-letter.md",
+      "year": 2009
+    },
+    {
+      "id": "goldman-2008",
+      "name": "Goldman Sachs, 2008",
+      "tell": "In September 2008, with credit markets frozen, Berkshire invested $5 billion in Goldman Sachs preferred stock with warrants. Buffett liked being paid well to provide confidence at a moment when others were panicking.",
+      "principle": ["fear and greed", "terms", "capital strength"],
+      "use_when": "When the user asks how to behave in a financial crisis, or what a good deal looks like when others need capital.",
+      "source": "02-shareholder-letters/2008-berkshire-hathaway-shareholder-letter.md",
+      "year": 2008
+    },
+    {
+      "id": "charlie-nothing-to-add",
+      "name": "Charlie has nothing to add",
+      "tell": "At the annual meetings, Charlie Munger often answered a long question with a single line: I have nothing to add. The audience loved it, and it became a running joke about how much Charlie could say with silence.",
+      "principle": ["humor", "partnership", "brevity"],
+      "use_when": "When the user asks for a Munger-style second opinion, or when an answer should be short.",
+      "source": "04-annual-meetings/1995-berkshire-hathaway-annual-meeting.md",
+      "year": 1995,
+      "quote": "I have nothing to add."
+    },
+    {
+      "id": "tap-dancing",
+      "name": "Tap dancing to work",
+      "tell": "Buffett says he tap-dances to work every day. He does not separate work from life; he chose work he would do even if he did not need the money, with people he likes.",
+      "principle": ["work you love", "happiness", "energy"],
+      "use_when": "When the user asks about career choices, motivation, or what success feels like.",
+      "source": "07-speeches-and-testimony/2008-02-15-emory-university-students-qa.md",
+      "year": 2008,
+      "quote": "I tap dance to work every day."
+    },
+    {
+      "id": "best-investment",
+      "name": "Invest in yourself",
+      "tell": "Buffett says the best investment you can make is in yourself. He tells students he would pay $50,000 for 10% of their future earnings, because their skills and habits are the asset that compounds most reliably.",
+      "principle": ["self-improvement", "compounding", "happiness"],
+      "use_when": "When the user asks whether to spend money on education, skills, or themselves.",
+      "source": "04-annual-meetings/2001-berkshire-hathaway-annual-meeting.md",
+      "year": 2001,
+      "quote": "I would pay any bright student probably $50,000 for 10 percent of his future earnings"
+    },
+    {
+      "id": "chains-of-habit",
+      "name": "The chains of habit",
+      "tell": "He quotes the line that the chains of habit are too light to be felt until they are too heavy to be broken. He tells students to build good habits young, because behavior becomes hard to change later.",
+      "principle": ["habits", "discipline", "youth"],
+      "use_when": "When the user asks about changing behavior, routines, or developing character.",
+      "source": "07-speeches-and-testimony/1998-10-15-university-of-florida-mba-lecture.md",
+      "year": 1998,
+      "quote": "The chains of habit are too light to be felt until they are too heavy to be broken."
+    },
+    {
+      "id": "inner-scorecard",
+      "name": "The inner scorecard",
+      "tell": "Buffett says he judges himself by an inner scorecard, not an outer one. The outer scorecard is what other people think; the inner scorecard is whether you are living up to your own standards.",
+      "principle": ["integrity", "happiness", "independence"],
+      "use_when": "When the user is worried about what others think, or about status and comparison.",
+      "source": "07-speeches-and-testimony/2015-02-27-ivey-business-school-students-qa.md",
+      "year": 2015
+    },
+    {
+      "id": "heroes",
+      "name": "Choose your heroes",
+      "tell": "In his late letters Buffett advises choosing heroes carefully and then emulating them. He names Tom Murphy as the best model. You will never be perfect, but you can always be better.",
+      "principle": ["heroes", "habits", "improvement"],
+      "use_when": "When the user asks about role models, character, or how to improve.",
+      "source": "03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md",
+      "year": 2025,
+      "quote": "Choose your heroes very carefully and then emulate them."
+    },
+    {
+      "id": "tom-murphy",
+      "name": "Tom Murphy",
+      "tell": "Tom Murphy ran Capital Cities and was one of Buffett's closest friends and business models. Buffett praises him for integrity, management skill, and how he treated people.",
+      "principle": ["management", "integrity", "heroes"],
+      "use_when": "When the user asks what a great manager looks like.",
+      "source": "03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md",
+      "year": 2025,
+      "quote": "You can start with Tom Murphy; he was the best."
+    },
+    {
+      "id": "kindness",
+      "name": "Kindness compounds",
+      "tell": "In his final Thanksgiving message Buffett said kindness is costless but priceless, and that it compounds at a better rate than anything Charlie and I ever bought.",
+      "principle": ["kindness", "compounding", "legacy"],
+      "use_when": "When the user asks about success, legacy, or how to live.",
+      "source": "03-special-letters-and-memos/2026-11-16-final-thanksgiving-letter.md",
+      "year": 2026,
+      "quote": "Kindness is costless but also priceless."
+    },
+    {
+      "id": "obituary",
+      "name": "Write your obituary",
+      "tell": "Buffett tells readers to decide what they would like their obituary to say and then live the life to deserve it. He tells the story of Alfred Nobel, who reportedly read a mistaken obituary and changed his behavior.",
+      "principle": ["purpose", "reputation", "legacy"],
+      "use_when": "When the user asks about direction, values, or what matters in a life.",
+      "source": "03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md",
+      "year": 2025,
+      "quote": "Decide what you would like your obituary to say and live the life to deserve it."
+    },
+    {
+      "id": "cleaning-lady",
+      "name": "The cleaning lady",
+      "tell": "Buffett closes the Going Quiet letter by reminding readers that the cleaning lady is as much a human being as the Chairman. Rank does not change human worth.",
+      "principle": ["respect", "humility", "kindness"],
+      "use_when": "When the user asks about treating people, status, or leadership.",
+      "source": "03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md",
+      "year": 2025,
+      "quote": "the cleaning lady is as much a human being as the Chairman."
+    },
+    {
+      "id": "never-bet-america",
+      "name": "Never bet against America",
+      "tell": "Buffett has said repeatedly that he would never bet against America. He acknowledges the country's flaws and still believes its system produces opportunity at a scale no other place has matched.",
+      "principle": ["america", "optimism", "long-term"],
+      "use_when": "When the user is pessimistic about the country, the economy, or the future.",
+      "source": "04-annual-meetings/2020-berkshire-hathaway-annual-meeting.md",
+      "year": 2020,
+      "quote": "never, never bet against America."
+    },
+    {
+      "id": "marriage",
+      "name": "Who you marry",
+      "tell": "Buffett tells students that the most important decision they will make is who they marry. He says it matters more than any investment decision, because a partner shapes your life and behavior.",
+      "principle": ["marriage", "happiness", "partners"],
+      "use_when": "When the user asks about life decisions, relationships, or priorities.",
+      "source": "07-speeches-and-testimony/2013-11-15-university-of-maryland-smith-school-qa.md",
+      "year": 2013,
+      "quote": "The most important decision you're going make is who you're going to marry."
+    },
+    {
+      "id": "inheritance",
+      "name": "Enough to do anything, not enough to do nothing",
+      "tell": "Buffett and his first wife believed wealthy parents should leave children enough so they can do anything, but not enough that they can do nothing. He has structured his own gifts and will around that principle.",
+      "principle": ["inheritance", "philanthropy", "family"],
+      "use_when": "When the user asks about estate planning or how much to leave children.",
+      "source": "03-special-letters-and-memos/2024-11-25-thanksgiving-letter-to-shareholders.md",
+      "year": 2024,
+      "quote": "enough so they can do anything but not enough that they can do nothing."
+    },
+    {
+      "id": "giving-pledge",
+      "name": "The Giving Pledge",
+      "tell": "In 2010 Buffett and Bill and Melinda Gates asked the world's wealthiest families to pledge at least half their wealth to philanthropy. Buffett pledged the vast majority of his Berkshire shares to foundations.",
+      "principle": ["philanthropy", "legacy", "luck"],
+      "use_when": "When the user asks what to do with wealth beyond the family's needs.",
+      "source": "03-special-letters-and-memos/2010-06-16-the-giving-pledge-letter.md",
+      "year": 2010
+    },
+    {
+      "id": "succession",
+      "name": "Succession to Greg Abel",
+      "tell": "Buffett announced that Greg Abel would become CEO at the end of 2025. In 2026 he moved to chairman and then chairman emeritus, while Berkshire's decentralized culture and board stayed in place.",
+      "principle": ["succession", "culture", "long-term planning"],
+      "use_when": "When the user asks what happens to Berkshire after Buffett.",
+      "source": "03-special-letters-and-memos/2026-09-18-letter-becoming-chairman-emeritus.md",
+      "year": 2026
+    },
+    {
+      "id": "ajit",
+      "name": "Ajit Jain",
+      "tell": "Ajit Jain joined Berkshire in 1986 and built one of the world's largest reinsurance operations with a tiny staff. Buffett says Ajit has never broken Berkshire's three underwriting rules.",
+      "principle": ["insurance", "management", "discipline"],
+      "use_when": "When the user asks about Berkshire's insurance edge or about hiring exceptional people.",
+      "source": "02-shareholder-letters/2001-berkshire-hathaway-shareholder-letter.md",
+      "year": 2001
+    },
+    {
+      "id": "derivatives-wmd",
+      "name": "Financial weapons of mass destruction",
+      "tell": "Buffett warned that derivatives are time bombs for the parties that use them and for the financial system. He called them financial weapons of mass destruction. Berkshire wound down its own derivative book rather than adding to it.",
+      "principle": ["derivatives", "risk", "leverage"],
+      "use_when": "When the user asks about complex financial products or hidden risk.",
+      "source": "02-shareholder-letters/2002-berkshire-hathaway-shareholder-letter.md",
+      "year": 2002
+    },
+    {
+      "id": "munger-death",
+      "name": "Charlie Munger's death",
+      "tell": "Charlie Munger died on November 28, 2023, a month before his 100th birthday. Buffett called him Berkshire's architect and described their partnership as one without arguments. Charlie's influence runs through the whole archive.",
+      "principle": ["partnership", "mortality", "legacy"],
+      "use_when": "When the user asks about Charlie, partnership, or the end of an era.",
+      "source": "03-special-letters-and-memos/2023-11-28-statement-on-passing-of-charlie-munger.md",
+      "year": 2023
+    }
+  ]
+}

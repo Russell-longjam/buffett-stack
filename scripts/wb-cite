@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Open archive passages and verify quotations."""
+import argparse
+import bisect
+import json
+import os
+import re
+import sys
+
+TRANS = str.maketrans({
+    '’': "'", '‘': "'", '“': '"', '”': '"',
+    '–': '-', '—': '-', '…': '...', ' ': ' ',
+})
+
+
+def norm(s):
+    return s.lower().translate(TRANS).replace('\\', '')
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Open or verify passages in the Buffett archive.')
+    ap.add_argument('--quote')
+    ap.add_argument('--doc', help='path or title substring')
+    ap.add_argument('--path', help='exact relative path in the archive')
+    ap.add_argument('--line', type=int)
+    ap.add_argument('--span', type=int, default=6)
+    ap.add_argument('--limit', type=int, default=3)
+    args = ap.parse_args()
+
+    home = os.environ.get('WB_HOME', os.path.expanduser('~/.buffett'))
+    data_dir = os.path.join(home, 'data')
+    archive = os.path.join(home, 'archive')
+    docs = load(os.path.join(data_dir, 'docs.json'))
+    by_path = {d['path']: d for d in docs}
+
+    if args.quote:
+        quote = re.sub(r'\s+', ' ', norm(args.quote)).strip()
+        if len(quote) < 8:
+            sys.exit('Quote too short to verify.')
+        found = 0
+        for d in docs:
+            p = os.path.join(archive, d['path'])
+            try:
+                with open(p, encoding='utf-8', errors='replace') as f:
+                    raw_lines = f.read().splitlines()
+            except OSError:
+                continue
+            parts, offsets, pos = [], [], 0
+            for line in raw_lines:
+                offsets.append(pos)
+                n = norm(line).strip()
+                parts.append(n)
+                pos += len(n) + 1
+            flat = ' '.join(parts)
+            start = 0
+            while found < args.limit:
+                i = flat.find(quote, start)
+                if i < 0:
+                    break
+                line_idx = max(0, bisect.bisect_right(offsets, i) - 1)
+                found += 1
+                print(f"FOUND: {d['title']} ({d.get('year')})")
+                print(f"  {d['path']}:{line_idx + 1}")
+                lo = max(0, line_idx - 1)
+                hi = min(len(raw_lines), line_idx + 3)
+                for n in range(lo, hi):
+                    print(f"  {n + 1}: {raw_lines[n][:260]}")
+                print()
+                start = i + 1
+            if found >= args.limit:
+                break
+        if not found:
+            print('NOT FOUND')
+            sys.exit(1)
+        return
+
+    target = None
+    if args.path:
+        rel = args.path.lstrip('/')
+        target = by_path.get(rel)
+        if not target:
+            sys.exit(f'Path not in catalog: {rel}')
+    elif args.doc:
+        needle = args.doc.lower()
+        matches = [d for d in docs if needle in d['path'].lower() or needle in d['title'].lower()]
+        if not matches:
+            sys.exit('No document matches that substring.')
+        if len(matches) > 1:
+            print('Multiple documents match; use --path with one of these:')
+            for d in matches[:20]:
+                print(f"  {d['path']}  ({d.get('year')})")
+            sys.exit(1)
+        target = matches[0]
+    else:
+        sys.exit('Use --quote, or --doc/--path with optional --line.')
+
+    p = os.path.join(archive, target['path'])
+    with open(p, encoding='utf-8', errors='replace') as f:
+        lines = f.read().splitlines()
+
+    print(f"{target['title']} ({target.get('year')}) [{target.get('category')}]")
+    print(f"{target['path']}  ({len(lines)} lines)")
+    print()
+
+    if args.line:
+        lo = max(0, args.line - 1 - args.span)
+        hi = min(len(lines), args.line + args.span)
+        for n in range(lo, hi):
+            print(f"{n + 1}: {lines[n]}")
+    else:
+        for n in range(min(25, len(lines))):
+            print(f"{n + 1}: {lines[n]}")
+
+
+if __name__ == '__main__':
+    main()

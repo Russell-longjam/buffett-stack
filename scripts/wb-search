@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Search the Buffett archive. Concept-aware, metadata-aware, no dependencies."""
+import argparse
+import json
+import os
+import re
+import sys
+
+TRANS = str.maketrans({
+    '’': "'", '‘': "'", '“': '"', '”': '"',
+    '–': '-', '—': '-', '…': '...', ' ': ' ',
+})
+STOP = set('the a an and or of to in on for with about what how why when is are was were be been being do does did i you he she it we they this that these those from by as at if then than so not no'.split())
+
+
+def norm(s):
+    return s.lower().translate(TRANS).replace('\\', '')
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def clean_snippet(line, limit=240):
+    s = re.sub(r'\s+', ' ', line).strip()
+    return s[:limit] + ('...' if len(s) > limit else '')
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Search the Warren Buffett archive.')
+    ap.add_argument('query', nargs='*')
+    ap.add_argument('--concept', help='concept id from concepts.json')
+    ap.add_argument('--qa', action='store_true', help='search the 2,264-question index')
+    ap.add_argument('--category')
+    ap.add_argument('--from', dest='from_year', type=int)
+    ap.add_argument('--to', dest='to_year', type=int)
+    ap.add_argument('--doc', help='filter by path substring')
+    ap.add_argument('--limit', type=int, default=8)
+    ap.add_argument('--list', action='store_true')
+    args = ap.parse_args()
+
+    home = os.environ.get('WB_HOME', os.path.expanduser('~/.buffett'))
+    data_dir = os.path.join(home, 'data')
+    archive = os.path.join(home, 'archive')
+
+    concepts = load(os.path.join(data_dir, 'concepts.json'))['concepts']
+    by_id = {c['id']: c for c in concepts}
+
+    if args.list:
+        for c in concepts:
+            print(f"{c['id']}: {c['name']}")
+        return
+
+    q = ' '.join(args.query).strip()
+    aliases = []
+    label = ''
+    if args.concept:
+        c = by_id.get(args.concept)
+        if not c:
+            sys.exit('Unknown concept. Run with --list to see ids.')
+        aliases = c['aliases']
+        label = c['name']
+    elif q:
+        aliases = [q]
+        label = q
+    else:
+        sys.exit('Give a query, --concept ID, or --list.')
+
+    def in_range(d):
+        if args.category and d.get('category') != args.category:
+            return False
+        y = d.get('year') or 0
+        if args.from_year and y < args.from_year:
+            return False
+        if args.to_year and y > args.to_year:
+            return False
+        if args.doc and args.doc.lower() not in d['path'].lower():
+            return False
+        return True
+
+    if args.qa:
+        entries = load(os.path.join(data_dir, 'qa-index.json'))
+        terms = [t for t in norm(q).split() if len(t) > 2 and t not in STOP]
+        phrase = norm(q)
+        scored = []
+        for e in entries:
+            if args.category and e['category'] != args.category:
+                continue
+            y = e.get('year') or 0
+            if args.from_year and y < args.from_year:
+                continue
+            if args.to_year and y > args.to_year:
+                continue
+            title = norm(e['title'])
+            score = sum(1 for t in terms if t in title)
+            if phrase and phrase in title:
+                score += 4
+            if score:
+                scored.append((score, e))
+        scored.sort(key=lambda x: (-x[0], -(x[1].get('year') or 0)))
+        if not scored:
+            print('No matching questions. Try a shorter phrase or a synonym.')
+            return
+        print(f"Questions matching: {label}")
+        for i, (score, e) in enumerate(scored[:args.limit], 1):
+            print(f"{i}. {e.get('year')} - {e['title']} [{e.get('category')}] score={score}")
+            print(f"   {e['path']}:{e['line']}")
+        return
+
+    docs = load(os.path.join(data_dir, 'docs.json'))
+    terms = [t for t in norm(q).split() if len(t) > 3 and t not in STOP] if q and not args.concept else []
+    norm_aliases = [norm(a) for a in aliases]
+
+    results = []
+    for d in docs:
+        if not in_range(d):
+            continue
+        path = os.path.join(archive, d['path'])
+        try:
+            with open(path, encoding='utf-8', errors='replace') as f:
+                text = norm(f.read())
+        except OSError:
+            continue
+        phrase_hits = sum(text.count(a) for a in norm_aliases) if args.concept else text.count(norm(q))
+        token_hits = sum(text.count(t) for t in terms)
+        distinct = sum(1 for t in terms if t in text)
+        score = phrase_hits * 10 + distinct * 4 + min(token_hits, 25)
+        if score <= 0:
+            continue
+        lines = text.splitlines()
+        first_line, snippet = 1, ''
+        if args.concept:
+            needles = norm_aliases
+        else:
+            needles = ([norm(q)] if q else []) + terms
+        for idx, line in enumerate(lines):
+            if any(n in line for n in needles if n):
+                first_line = idx + 1
+                snippet = clean_snippet(line)
+                break
+        if not snippet:
+            snippet = clean_snippet(text[:240])
+        results.append({
+            'score': score,
+            'year': d.get('year'),
+            'title': d['title'],
+            'category': d.get('category'),
+            'path': d['path'],
+            'line': first_line,
+            'snippet': snippet,
+        })
+
+    results.sort(key=lambda r: (-r['score'], -(r['year'] or 0)))
+    if not results:
+        print('No matches. Try a synonym, a single word, or --list.')
+        return
+    if args.concept:
+        c = by_id[args.concept]
+        print(f"{c['name']}: {c['definition']}")
+        print()
+    for i, r in enumerate(results[:args.limit], 1):
+        print(f"{i}. {r['year']} - {r['title']} [{r['category']}] score={r['score']}")
+        print(f"   {r['path']}:{r['line']}")
+        print(f"   {r['snippet']}")
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "circle-of-competence",
+      "name": "Circle of competence",
+      "aliases": ["circle of competence", "know your limits", "what you understand"],
+      "definition": "Know the boundary of what you truly understand, and stay inside it. The size of the circle matters less than knowing where the edge is.",
+      "related": ["intrinsic-value", "risk", "patience"],
+      "stories": ["geico", "apple"],
+      "key_docs": ["07-speeches-and-testimony/1998-10-15-university-of-florida-mba-lecture.md", "02-shareholder-letters/1999-berkshire-hathaway-shareholder-letter.md", "02-shareholder-letters/2013-berkshire-hathaway-shareholder-letter.md"]
+    },
+    {
+      "id": "mr-market",
+      "name": "Mr. Market",
+      "aliases": ["mr. market", "mr market"],
+      "definition": "Treat market prices as quotes from a manic-depressive business partner, not as verdicts on value. You may ignore him or exploit him, never obey him.",
+      "related": ["fear-greed", "volatility", "margin-of-safety"],
+      "stories": ["mr-market"],
+      "key_docs": ["02-shareholder-letters/1987-berkshire-hathaway-shareholder-letter.md", "02-shareholder-letters/1993-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2012-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "margin-of-safety",
+      "name": "Margin of safety",
+      "aliases": ["margin of safety", "cushion", "buy at a discount"],
+      "definition": "Buy at a price far enough below conservative intrinsic value that being wrong or unlucky still leaves you whole.",
+      "related": ["intrinsic-value", "risk", "mr-market"],
+      "stories": ["washington-post", "sees-candies"],
+      "key_docs": ["04-annual-meetings/2007-berkshire-hathaway-annual-meeting.md", "04-annual-meetings/1997-berkshire-hathaway-annual-meeting.md", "07-speeches-and-testimony/1998-10-15-university-of-florida-mba-lecture.md"]
+    },
+    {
+      "id": "moat",
+      "name": "Moat (durable competitive advantage)",
+      "aliases": ["moat", "moats", "competitive advantage", "pricing power"],
+      "definition": "A durable structural advantage that keeps competitors at bay and lets a business earn high returns on capital for decades.",
+      "related": ["wonderful-business", "intrinsic-value", "margin-of-safety"],
+      "stories": ["sees-candies", "coca-cola", "geico"],
+      "key_docs": ["02-shareholder-letters/2007-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2019-berkshire-hathaway-annual-meeting.md", "04-annual-meetings/2018-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "intrinsic-value",
+      "name": "Intrinsic value",
+      "aliases": ["intrinsic value", "what a business is worth"],
+      "definition": "The discounted cash a business will produce over its remaining life. It is an estimate, not a precise figure, and it matters more than book value.",
+      "related": ["owner-earnings", "margin-of-safety", "interest-rates"],
+      "stories": [],
+      "key_docs": ["03-special-letters-and-memos/1996-berkshire-hathaway-owners-manual.md", "02-shareholder-letters/1993-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2003-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "owner-earnings",
+      "name": "Owner earnings",
+      "aliases": ["owner earnings", "free cash flow"],
+      "definition": "Reported earnings plus non-cash charges, minus the capital needed to maintain the business's competitive position and unit volume.",
+      "related": ["intrinsic-value", "capital-allocation"],
+      "stories": [],
+      "key_docs": ["02-shareholder-letters/1986-berkshire-hathaway-shareholder-letter.md"]
+    },
+    {
+      "id": "float",
+      "name": "Float",
+      "aliases": ["float", "insurance float", "cost of float"],
+      "definition": "Money an insurer holds that belongs to policyholders until claims are paid. If underwriting is profitable, float is better than free financing.",
+      "related": ["insurance", "compounding"],
+      "stories": ["float", "geico", "national-indemnity"],
+      "key_docs": ["02-shareholder-letters/1997-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2001-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "opportunity-cost",
+      "name": "Opportunity cost",
+      "aliases": ["opportunity cost", "next best alternative", "compared to what"],
+      "definition": "The real benchmark for any investment is the next best use of the money, including doing nothing.",
+      "related": ["capital-allocation", "patience"],
+      "stories": [],
+      "key_docs": ["04-annual-meetings/2003-berkshire-hathaway-annual-meeting.md", "04-annual-meetings/2001-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "leverage",
+      "name": "Leverage",
+      "aliases": ["leverage", "borrowed money", "debt"],
+      "definition": "Borrowed money magnifies outcomes and can force you out at the worst moment. It turns survivable mistakes into permanent losses.",
+      "related": ["risk", "mr-market"],
+      "stories": ["tide-goes-out"],
+      "key_docs": ["07-speeches-and-testimony/2010-05-26-financial-crisis-inquiry-commission-interview.md", "05-interviews/2013-05-06-cnbc-squawk-box-with-bill-gates.md"]
+    },
+    {
+      "id": "diversification",
+      "name": "Diversification",
+      "aliases": ["diversification", "diversify", "portfolio"],
+      "definition": "Broad diversification is protection against ignorance, and the right default for most people.",
+      "related": ["index-funds", "concentration"],
+      "stories": [],
+      "key_docs": ["04-annual-meetings/1996-berkshire-hathaway-annual-meeting.md", "01-partnership-letters/1966-01-20-buffett-partnership-letter.md"]
+    },
+    {
+      "id": "concentration",
+      "name": "Concentration",
+      "aliases": ["concentrate", "concentration", "few bets"],
+      "definition": "If you truly understand a business and the price is right, a large position can make sense. Concentration is for the informed; diversification is for the rest.",
+      "related": ["circle-of-competence", "punch-card"],
+      "stories": ["punch-card"],
+      "key_docs": ["06-essays-and-op-eds/1984-05-17-the-superinvestors-of-graham-and-doddsville.md", "02-shareholder-letters/1984-berkshire-hathaway-shareholder-letter.md"]
+    },
+    {
+      "id": "index-funds",
+      "name": "Index funds",
+      "aliases": ["index fund", "index funds", "s&p 500", "passive investing"],
+      "definition": "For most people, a low-cost S&P 500 index fund is the sensible default. His 2013 letter set out the 90/10 plan he left for his wife's trust.",
+      "related": ["fees", "diversification"],
+      "stories": ["index-advice"],
+      "key_docs": ["02-shareholder-letters/2013-berkshire-hathaway-shareholder-letter.md", "02-shareholder-letters/2016-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2022-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "compounding",
+      "name": "Compounding",
+      "aliases": ["compound", "compounding", "long term"],
+      "definition": "Small advantages held for a long time produce extraordinary results. The enemies are interruption, taxes, fees, and impatience.",
+      "related": ["taxes", "fees", "patience"],
+      "stories": ["fortune-1999"],
+      "key_docs": ["06-essays-and-op-eds/1984-05-17-the-superinvestors-of-graham-and-doddsville.md", "01-partnership-letters/1964-01-18-buffett-partnership-letter.md"]
+    },
+    {
+      "id": "buybacks",
+      "name": "Share repurchases",
+      "aliases": ["buyback", "buybacks", "repurchase", "repurchases"],
+      "definition": "Repurchases create value only when shares sell below intrinsic value. Above it, they destroy value.",
+      "related": ["capital-allocation", "intrinsic-value"],
+      "stories": [],
+      "key_docs": ["02-shareholder-letters/1999-berkshire-hathaway-shareholder-letter.md", "02-shareholder-letters/2011-berkshire-hathaway-shareholder-letter.md"]
+    },
+    {
+      "id": "dividends",
+      "name": "Dividends and retained earnings",
+      "aliases": ["dividend", "dividends", "retained earnings", "payout"],
+      "definition": "Retained earnings are worth keeping only if each dollar retained eventually creates at least a dollar of market value. Otherwise, pay it out.",
+      "related": ["capital-allocation", "compounding"],
+      "stories": ["dividend-test"],
+      "key_docs": ["02-shareholder-letters/1984-berkshire-hathaway-shareholder-letter.md", "06-essays-and-op-eds/2003-05-20-dividend-voodoo-washington-post.md"]
+    },
+    {
+      "id": "capital-allocation",
+      "name": "Capital allocation",
+      "aliases": ["capital allocation", "deploy capital", "cash"],
+      "definition": "The CEO's main job: direct cash to the highest-return uses, whether reinvestment, acquisitions, buybacks, or dividends.",
+      "related": ["buybacks", "dividends", "opportunity-cost"],
+      "stories": ["sees-candies"],
+      "key_docs": ["04-annual-meetings/2018-berkshire-hathaway-annual-meeting.md", "04-annual-meetings/2017-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "inflation",
+      "name": "Inflation",
+      "aliases": ["inflation", "purchasing power", "cpi"],
+      "definition": "Inflation is a hidden tax that falls hardest on cash and on businesses without pricing power. The best defense is a business that can raise prices without losing customers.",
+      "related": ["moat", "interest-rates", "gold"],
+      "stories": ["inflation-1977", "sees-candies"],
+      "key_docs": ["06-essays-and-op-eds/1977-05-how-inflation-swindles-the-equity-investor-fortune.md", "04-annual-meetings/2011-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "interest-rates",
+      "name": "Interest rates",
+      "aliases": ["interest rates", "fed", "discount rate"],
+      "definition": "Interest rates are the gravity of valuation. When rates change, the value of every asset shifts, especially long-duration ones.",
+      "related": ["intrinsic-value", "inflation"],
+      "stories": ["fortune-1999"],
+      "key_docs": ["06-essays-and-op-eds/1999-11-22-mr-buffett-on-the-stock-market-fortune.md", "04-annual-meetings/2021-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "market-forecasting",
+      "name": "Market and economic forecasts",
+      "aliases": ["forecast", "forecasting", "market prediction", "predict the market", "timing the market"],
+      "definition": "He does not forecast markets or the economy. He prices businesses and reacts to opportunity. Forecasts say more about the forecaster than the future.",
+      "related": ["mr-market", "patience"],
+      "stories": [],
+      "key_docs": ["04-annual-meetings/2005-berkshire-hathaway-annual-meeting.md", "05-interviews/2023-04-12-cnbc-squawk-box-tokyo-japan.md"]
+    },
+    {
+      "id": "value-investing",
+      "name": "Value investing",
+      "aliases": ["value investing", "value investor", "growth investing"],
+      "definition": "Buying something for less than it is worth. Growth is part of the calculation, not a separate religion; the two approaches converge in intrinsic value.",
+      "related": ["intrinsic-value", "margin-of-safety"],
+      "stories": ["superinvestors"],
+      "key_docs": ["06-essays-and-op-eds/1984-05-17-the-superinvestors-of-graham-and-doddsville.md", "04-annual-meetings/2015-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "price-vs-value",
+      "name": "Price versus value",
+      "aliases": ["price is what you pay", "price versus value", "price and value"],
+      "definition": "Price is what you pay; value is what you get. The market quotes prices; the investor estimates value.",
+      "related": ["mr-market", "intrinsic-value"],
+      "stories": ["price-value"],
+      "key_docs": ["02-shareholder-letters/2013-berkshire-hathaway-shareholder-letter.md", "01-partnership-letters/1969-01-22-buffett-partnership-letter.md"]
+    },
+    {
+      "id": "wonderful-business",
+      "name": "Wonderful business at a fair price",
+      "aliases": ["wonderful company", "wonderful business", "fair price"],
+      "definition": "A wonderful company at a fair price beats a fair company at a wonderful price. Quality deserves a price, but not any price.",
+      "related": ["moat", "cigar-butt"],
+      "stories": ["wonderful-company", "sees-candies"],
+      "key_docs": ["02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/1996-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "cigar-butt",
+      "name": "Cigar butt investing",
+      "aliases": ["cigar butt", "cigar butts", "bargain purchase"],
+      "definition": "A cheap, failing business with one last free puff. He moved away from this Graham-style approach after the Berkshire textile experience.",
+      "related": ["wonderful-business", "moat"],
+      "stories": ["cigar-butt", "berkshire-textile"],
+      "key_docs": ["02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md", "07-speeches-and-testimony/1998-10-15-university-of-florida-mba-lecture.md", "04-annual-meetings/2003-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "risk",
+      "name": "Risk",
+      "aliases": ["risk", "permanent loss", "losing money"],
+      "definition": "Risk is not volatility. It is the probability of permanent loss of capital, and the danger of not knowing what you are doing.",
+      "related": ["margin-of-safety", "leverage", "volatility"],
+      "stories": ["tide-goes-out"],
+      "key_docs": ["04-annual-meetings/1997-berkshire-hathaway-annual-meeting.md", "02-shareholder-letters/1993-berkshire-hathaway-shareholder-letter.md"]
+    },
+    {
+      "id": "volatility",
+      "name": "Volatility",
+      "aliases": ["volatility", "price swings", "fluctuations"],
+      "definition": "Price fluctuations are opportunity for the prepared investor and noise for everyone else.",
+      "related": ["mr-market", "risk"],
+      "stories": ["mr-market"],
+      "key_docs": ["02-shareholder-letters/1993-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/1997-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "fear-greed",
+      "name": "Fear and greed",
+      "aliases": ["fearful when others", "greedy when others", "fear and greed"],
+      "definition": "Be fearful when others are greedy, and greedy when others are fearful. Crowd emotion is a source of mispricing, not information.",
+      "related": ["mr-market", "volatility"],
+      "stories": ["fearful-greedy", "buy-american"],
+      "key_docs": ["06-essays-and-op-eds/2008-10-16-buy-american-i-am-new-york-times.md", "02-shareholder-letters/1986-berkshire-hathaway-shareholder-letter.md"]
+    },
+    {
+      "id": "patience",
+      "name": "Patience and inactivity",
+      "aliases": ["patience", "wait", "no called strike", "doing nothing"],
+      "definition": "There are no called strikes in investing. You can wait for a pitch you like, and doing nothing is often the right action.",
+      "related": ["opportunity-cost", "punch-card"],
+      "stories": ["no-called-strike"],
+      "key_docs": ["05-interviews/2008-08-22-cnbc-squawk-box-becky-quick.md", "07-speeches-and-testimony/2009-02-26-emory-goizueta-business-school-qa.md"]
+    },
+    {
+      "id": "punch-card",
+      "name": "The 20-slot punch card",
+      "aliases": ["punch card", "twenty punches", "20 punches"],
+      "definition": "Imagine a lifetime investment punch card with only 20 slots. The constraint forces discipline and better decisions.",
+      "related": ["concentration", "patience"],
+      "stories": ["punch-card"],
+      "key_docs": ["07-speeches-and-testimony/1991-university-of-notre-dame-lectures.md", "07-speeches-and-testimony/2005-10-07-ucla-anderson-usc-marshall-students-qa.md"]
+    },
+    {
+      "id": "management",
+      "name": "Management quality",
+      "aliases": ["management", "managers", "ceo quality"],
+      "definition": "Look for able, honest managers who treat shareholders as owners and report candidly, including about mistakes.",
+      "related": ["integrity", "culture", "capital-allocation"],
+      "stories": ["mrs-b", "tom-murphy"],
+      "key_docs": ["02-shareholder-letters/1985-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2003-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "integrity",
+      "name": "Integrity",
+      "aliases": ["integrity", "honesty", "character"],
+      "definition": "Without integrity, intelligence and energy are dangerous. Hire for character first.",
+      "related": ["reputation", "management"],
+      "stories": ["salomon-reputation"],
+      "key_docs": ["07-speeches-and-testimony/1991-09-04-salomon-brothers-congressional-testimony.md", "04-annual-meetings/2010-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "reputation",
+      "name": "Reputation",
+      "aliases": ["reputation", "good name"],
+      "definition": "Money can be replaced; reputation is harder. Lose money and he is understanding; lose a shred of reputation and he is ruthless.",
+      "related": ["integrity", "culture"],
+      "stories": ["salomon-reputation"],
+      "key_docs": ["07-speeches-and-testimony/1991-09-04-salomon-brothers-congressional-testimony.md", "03-special-letters-and-memos/2010-07-26-biennial-memo-to-berkshire-managers-reputation.md"]
+    },
+    {
+      "id": "culture",
+      "name": "Culture",
+      "aliases": ["culture", "berkshire culture", "decentralized"],
+      "definition": "Culture sets behavior when the boss is not watching. Berkshire's is decentralized, owner-minded, and reputation-first.",
+      "related": ["decentralization", "reputation"],
+      "stories": ["mrs-b"],
+      "key_docs": ["03-special-letters-and-memos/2010-07-26-biennial-memo-to-berkshire-managers-reputation.md", "04-annual-meetings/2015-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "derivatives",
+      "name": "Derivatives",
+      "aliases": ["derivatives", "options", "swaps"],
+      "definition": "Complex, leveraged instruments that can create hidden, correlated risk. He called them financial weapons of mass destruction.",
+      "related": ["leverage", "risk"],
+      "stories": ["derivatives-wmd"],
+      "key_docs": ["02-shareholder-letters/2002-berkshire-hathaway-shareholder-letter.md", "07-speeches-and-testimony/2010-05-26-financial-crisis-inquiry-commission-interview.md"]
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance economics",
+      "aliases": ["insurance", "underwriting", "policyholders"],
+      "definition": "Insurance is priced by the underwriter. Disciplined underwriting produces low-cost float; undisciplined growth produces losses.",
+      "related": ["float", "risk"],
+      "stories": ["float", "national-indemnity", "ajit"],
+      "key_docs": ["02-shareholder-letters/1997-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2016-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "taxes",
+      "name": "Taxes",
+      "aliases": ["taxes", "capital gains tax", "deferred tax"],
+      "definition": "Deferring taxes on long-held assets is a substantial advantage. Frequent trading hands a share of the compounding to the government.",
+      "related": ["compounding", "estate-tax"],
+      "stories": [],
+      "key_docs": ["02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2015-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "estate-tax",
+      "name": "Estate tax and inheritance",
+      "aliases": ["estate tax", "inheritance", "wealth transfer"],
+      "definition": "He supports a progressive estate tax and advises leaving children enough to do anything, but not enough to do nothing.",
+      "related": ["taxes", "philanthropy"],
+      "stories": ["inheritance"],
+      "key_docs": ["07-speeches-and-testimony/2007-11-14-senate-finance-committee-estate-tax-testimony.md", "03-special-letters-and-memos/2024-11-25-thanksgiving-letter-to-shareholders.md"]
+    },
+    {
+      "id": "philanthropy",
+      "name": "Philanthropy",
+      "aliases": ["philanthropy", "giving", "charity", "giving pledge"],
+      "definition": "Wealth beyond what a family needs should go back to society. He pledged the vast majority of his Berkshire shares to foundations.",
+      "related": ["ovarian-lottery", "estate-tax"],
+      "stories": ["giving-pledge", "ovarian-lottery"],
+      "key_docs": ["03-special-letters-and-memos/2010-06-16-the-giving-pledge-letter.md", "03-special-letters-and-memos/2024-11-25-thanksgiving-letter-to-shareholders.md"]
+    },
+    {
+      "id": "ovarian-lottery",
+      "name": "The ovarian lottery",
+      "aliases": ["ovarian lottery", "luck at birth", "born lucky"],
+      "definition": "Birth is a lottery. Treat your advantages as luck rather than merit, and pass some of the luck along.",
+      "related": ["philanthropy", "kindness"],
+      "stories": ["ovarian-lottery"],
+      "key_docs": ["03-special-letters-and-memos/2010-06-16-the-giving-pledge-letter.md", "04-annual-meetings/1997-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "inner-scorecard",
+      "name": "Inner scorecard",
+      "aliases": ["inner scorecard", "outer scorecard", "judge yourself"],
+      "definition": "Judge yourself by your own standards, not by what others think. The outer scorecard is other people's opinion; the inner one is yours.",
+      "related": ["happiness", "integrity"],
+      "stories": ["inner-scorecard"],
+      "key_docs": ["07-speeches-and-testimony/2015-02-27-ivey-business-school-students-qa.md", "05-interviews/2006-charlie-rose-interview.md"]
+    },
+    {
+      "id": "kindness",
+      "name": "Kindness",
+      "aliases": ["kindness", "being kind", "golden rule"],
+      "definition": "Kindness is costless but priceless, and it compounds at a better rate than anything he ever bought.",
+      "related": ["ovarian-lottery", "happiness"],
+      "stories": ["kindness"],
+      "key_docs": ["03-special-letters-and-memos/2026-11-16-final-thanksgiving-letter.md", "03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md"]
+    },
+    {
+      "id": "habits",
+      "name": "Habits",
+      "aliases": ["habits", "chains of habit", "behavior"],
+      "definition": "The chains of habit are too light to be felt until they are too heavy to be broken. Build good ones young.",
+      "related": ["happiness", "heroes"],
+      "stories": ["chains-of-habit"],
+      "key_docs": ["07-speeches-and-testimony/1998-10-15-university-of-florida-mba-lecture.md", "04-annual-meetings/2015-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "reading",
+      "name": "Reading and learning",
+      "aliases": ["reading", "read", "learning", "books"],
+      "definition": "He reads constantly, around 500 pages a week by his own account, and treats knowledge as compounding.",
+      "related": ["compounding", "circle-of-competence"],
+      "stories": ["five-hundred-pages"],
+      "key_docs": ["05-interviews/2014-03-03-cnbc-squawk-box-ask-warren.md", "04-annual-meetings/1999-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "aliases": ["health", "body", "exercise", "sleep"],
+      "definition": "You get one body and one mind for life. Protect them early, because maintenance gets harder later.",
+      "related": ["habits", "happiness"],
+      "stories": [],
+      "key_docs": ["05-interviews/2017-05-08-cnbc-squawk-box-becky-quick.md", "04-annual-meetings/2015-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "marriage",
+      "name": "Marriage and partners",
+      "aliases": ["marriage", "marry", "spouse", "partner"],
+      "definition": "The most important decision you make is who you marry. Partners shape your behavior, expectations, and happiness.",
+      "related": ["happiness", "heroes"],
+      "stories": ["marriage"],
+      "key_docs": ["07-speeches-and-testimony/2013-11-15-university-of-maryland-smith-school-qa.md", "04-annual-meetings/2008-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "heroes",
+      "name": "Heroes and models",
+      "aliases": ["heroes", "hero", "role models", "copy them"],
+      "definition": "Choose your heroes carefully, then emulate them. You will never be perfect, but you can always be better.",
+      "related": ["habits", "happiness"],
+      "stories": ["heroes", "tom-murphy"],
+      "key_docs": ["03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md", "05-interviews/2021-cnbc-interview-success-and-happiness.md"]
+    },
+    {
+      "id": "happiness",
+      "name": "Happiness and success",
+      "aliases": ["happiness", "happy", "success", "satisfaction"],
+      "definition": "Happiness comes from work you love, people you love, and wanting less. Success is being loved by the people you want to be loved by.",
+      "related": ["work-love", "marriage", "inner-scorecard"],
+      "stories": ["tap-dancing"],
+      "key_docs": ["05-interviews/2021-cnbc-interview-success-and-happiness.md", "04-annual-meetings/2023-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "work-love",
+      "name": "Work you love",
+      "aliases": ["tap dancing", "work you love", "love what you do", "passion"],
+      "definition": "Tap-dance to work. Do what you would do if you did not need the money, with people you admire.",
+      "related": ["happiness", "heroes"],
+      "stories": ["tap-dancing"],
+      "key_docs": ["07-speeches-and-testimony/2008-02-15-emory-university-students-qa.md", "05-interviews/2012-11-28-cnbc-squawk-box-with-carol-loomis.md"]
+    },
+    {
+      "id": "america",
+      "name": "America and optimism",
+      "aliases": ["america", "never bet against america", "american system"],
+      "definition": "Never bet against America. The system has produced unmatched opportunity despite its flaws, and the country's best days are ahead.",
+      "related": ["compounding", "ovarian-lottery"],
+      "stories": ["never-bet-america", "buy-american"],
+      "key_docs": ["04-annual-meetings/2020-berkshire-hathaway-annual-meeting.md", "07-speeches-and-testimony/2009-02-26-emory-goizueta-business-school-qa.md"]
+    },
+    {
+      "id": "gold",
+      "name": "Gold and non-productive assets",
+      "aliases": ["gold", "commodities", "non-productive"],
+      "definition": "Gold does not produce anything. Productive businesses, farms, and real estate compound; gold only sits there and depends on someone paying more later.",
+      "related": ["inflation", "crypto"],
+      "stories": ["gold"],
+      "key_docs": ["06-essays-and-op-eds/2012-02-09-why-stocks-beat-gold-and-bonds-fortune.md", "04-annual-meetings/2010-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "crypto",
+      "name": "Bitcoin and crypto",
+      "aliases": ["bitcoin", "crypto", "cryptocurrency", "rat poison"],
+      "definition": "He has dismissed bitcoin as a non-productive asset and, quoting Munger's phrase, rat poison. It produces nothing, so its value depends entirely on what someone else will pay.",
+      "related": ["gold"],
+      "stories": ["crypto"],
+      "key_docs": ["05-interviews/2018-05-07-cnbc-squawk-box-with-gates-and-munger.md", "05-interviews/2020-02-24-cnbc-squawk-box-becky-quick.md"]
+    },
+    {
+      "id": "fees",
+      "name": "Fees and active management",
+      "aliases": ["fees", "hedge funds", "management fees", "active management"],
+      "definition": "High fees transfer a large share of returns to managers. The bet with Protege Partners showed how hard it is for professionals to beat a low-cost index fund after fees.",
+      "related": ["index-funds"],
+      "stories": ["protege-bet"],
+      "key_docs": ["02-shareholder-letters/2016-berkshire-hathaway-shareholder-letter.md", "04-annual-meetings/2004-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "succession",
+      "name": "Succession",
+      "aliases": ["succession", "successor", "greg abel", "chairman emeritus"],
+      "definition": "Greg Abel became CEO at the start of 2026. Buffett moved to chairman, then chairman emeritus, while the culture and decentralized structure carry on.",
+      "related": ["culture", "decentralization"],
+      "stories": ["succession"],
+      "key_docs": ["03-special-letters-and-memos/2025-11-10-thanksgiving-letter-going-quiet.md", "03-special-letters-and-memos/2026-09-18-letter-becoming-chairman-emeritus.md"]
+    },
+    {
+      "id": "decentralization",
+      "name": "Decentralization",
+      "aliases": ["decentralization", "headquarters", "autonomy"],
+      "definition": "Berkshire's headquarters is tiny. Managers run their businesses with minimal interference, and capital allocation stays at the center.",
+      "related": ["culture", "management"],
+      "stories": [],
+      "key_docs": ["04-annual-meetings/2013-berkshire-hathaway-annual-meeting.md", "04-annual-meetings/2018-berkshire-hathaway-annual-meeting.md"]
+    },
+    {
+      "id": "institutional-imperative",
+      "name": "The institutional imperative",
+      "aliases": ["institutional imperative", "groupthink", "peer pressure"],
+      "definition": "An unseen force makes managers imitate peers, expand mindlessly, and let projects absorb capital. Resistance is rare and valuable.",
+      "related": ["management", "capital-allocation"],
+      "stories": ["institutional-imperative"],
+      "key_docs": ["02-shareholder-letters/1989-berkshire-hathaway-shareholder-letter.md", "02-shareholder-letters/2004-berkshire-hathaway-shareholder-letter.md"]
+    }
+  ]
+}

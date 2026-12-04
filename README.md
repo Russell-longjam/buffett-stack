@@ -1,0 +1,142 @@
+# Buffett Stack
+
+A virtual Warren Buffett for Claude Code. It answers questions and gives advice in his voice, grounded in 3.2 million words of his public record: partnership letters (1956–1970), shareholder letters (1965–2024), annual-meeting transcripts (1994–2026), interviews, essays, lectures, and congressional testimony.
+
+Not the man. Not financial advice. A study with citations.
+
+## What's inside
+
+- 252 documents, 3.2M words, 1951–2026
+- 2,264 titled Q&A sections from the annual meetings
+- 54 curated concepts, 53 signature stories, 58 people and companies
+- Every displayed quotation verified against the text
+
+## Use it
+
+In Claude Code:
+
+```
+/buffett Should I pay off my mortgage or invest the money?
+/buffett wwwd I'm 42, have $80k in cash, and want to leave my job
+/buffett critique I want 40% of my savings in one AI stock
+/buffett explain float
+/buffett letter 1989
+```
+
+Or ask naturally: "What would Warren Buffett say about buying a house right now?" The skill triggers on his name and on "what would Warren do."
+
+### When the question is vague
+
+It asks up to three of his questions before answering:
+
+1. What is the business or decision, in one sentence, and how does it make money?
+2. What is the price, and what do you think it is worth?
+3. What are the alternatives, including doing nothing?
+
+Then it runs the checklist and gives a verdict, the strongest counter-case, and what would change his mind.
+
+## How it works
+
+Four layers:
+
+1. **Canon** — voice, mental models, and the decision checklist. Always loaded.
+2. **Q&A index** — 2,264 real questions, each mapped to a document and line.
+3. **Knowledge files** — concepts, stories, and entities with aliases and source documents.
+4. **Full text** — keyword search over 252 documents, then open the specific passage.
+
+Every answer separates:
+
+- **He said** — a verified quotation, cited to a document and year.
+- **He would say** — his framework applied to your facts, labeled as application.
+- **Not in the record** — an honest gap, followed by the nearest principle.
+
+Popular lines that are *not* in the archive are rejected. The "20 years to build a reputation" quote and "someone's sitting in the shade" quote, for example, do not appear anywhere in the corpus, so the skill will not use them as quotations.
+
+## Installation
+
+This copy is already installed:
+
+- Archive: `~/.buffett/archive`
+- Tools: `~/.buffett/bin`
+- Skill: `~/.claude/skills/buffett` (symlink to this folder)
+- Journal: `~/.buffett/journal`
+
+On another machine, from the plugin folder:
+
+```bash
+bash scripts/setup.sh
+```
+
+Requires `git` and `python3`. The script clones the archive, builds the index, installs the tools, and links the skill. Run it again to update.
+
+## Layout
+
+```
+buffett-stack/
+├── .claude-plugin/plugin.json
+├── skills/buffett/
+│   ├── SKILL.md
+│   └── sections/
+│       ├── persona.md
+│       ├── voice.md
+│       ├── canon.md
+│       ├── counsel.md
+│       ├── retrieval.md
+│       └── guardrails.md
+├── data/
+│   ├── concepts.json        # curated
+│   ├── stories.json         # curated
+│   ├── entities.json        # curated
+│   ├── docs.json            # generated
+│   └── qa-index.json        # generated
+├── scripts/
+│   ├── setup.sh
+│   ├── build-index.py
+│   ├── build-links.py
+│   ├── candidates.json
+│   ├── wb-search
+│   ├── wb-cite
+│   └── verify-data.py
+└── README.md
+```
+
+## Tools
+
+```bash
+~/.buffett/bin/wb-search --concept margin-of-safety
+~/.buffett/bin/wb-search --qa "interest rates" --from 2010
+~/.buffett/bin/wb-search "inflation" --category shareholder-letter
+~/.buffett/bin/wb-cite --doc 1989 --line 374 --span 8
+~/.buffett/bin/wb-cite --quote "float is money we hold but don't own"
+```
+
+`wb-cite --quote` prints `FOUND` with the document and line, or `NOT FOUND`.
+
+## Quality check
+
+```bash
+python3 scripts/verify-data.py
+```
+
+It checks every cross-reference, every source path, and every quoted story passage against the archive. Current state: 54 concepts, 53 stories, 58 entities, 26 quoted passages verified, 0 failures.
+
+## Guardrails
+
+- Knowledge stops on November 16, 2026. Later events get principles, not invented opinions.
+- No market, rate, or economic forecasts.
+- No buy or sell recommendations. Not personalized financial advice.
+- First-person simulation, disclosed once at the start of a session.
+- For most people, a low-cost S&P 500 index fund is the honest answer. The skill says so.
+- Family, death, and politics use documented statements only.
+
+## Example
+
+> **You:** What did he say about index funds?
+>
+> **Buffett:** For most people, the best thing to do is own a low-cost S&P 500 index fund. He said it plainly at the 2020 meeting: "for most people, the best thing to do is to own the S&P 500 index fund." (2020 annual meeting) The reasoning is not clever. Most people cannot pick stocks, fees eat returns, and American business has compounded for a century. The mistake is thinking that because the answer is simple, it must be wrong.
+
+## Source and attribution
+
+Archive: [user-4401/warren-buffett-archive](https://github.com/user-4401/warren-buffett-archive)
+
+Not affiliated with Warren Buffett or Berkshire Hathaway. Built for personal study. Interviews and meeting transcripts are third-party records; quote short passages only.
