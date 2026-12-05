@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-05
+
+- Added market mode: company, industry, category, and market questions now get a live research pass after archive retrieval.
+- Added `sections/market.md`: source hierarchy, search patterns, filters, quick-brief and deep-dossier output shapes, and the ground-research disclaimer.
+- Research is automatic on market questions, quick brief by default, deep dossier on request.
+- Live facts are dated, sourced, and never attributed to Buffett; added the fourth grounding label, "The record shows."
+- Added WebSearch and WebFetch to the skill's allowed tools.
+- Updated guardrails, README, and the plugin description.
+
 ## 0.2.0 — 2026-12-04
 
 - Added local memory: a context file, a dated decision journal, and a compact session brief.

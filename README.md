@@ -2,6 +2,8 @@
 
 A virtual Warren Buffett for Claude Code. It answers questions and gives advice in his voice, grounded in 3.2 million words of his public record: partnership letters (1956–1970), shareholder letters (1965–2024), annual-meeting transcripts (1994–2026), interviews, essays, lectures, and congressional testimony.
 
+When the question is about a company, industry, or market, it also pulls dated live sources and applies his frameworks to the current record — with the archive and the outside facts kept clearly separate.
+
 It also keeps a private, local decision journal, so it remembers what you told it and what you decided.
 
 Not the man. Not financial advice. A study with citations.
@@ -24,6 +26,7 @@ In Claude Code:
 /buffett critique I want 40% of my savings in one AI stock
 /buffett explain float
 /buffett letter 1989
+/buffett Is the clean protein powder market a good business to enter?
 /buffett review my decisions
 ```
 
@@ -41,18 +44,20 @@ Then it runs the checklist and gives a verdict, the strongest counter-case, and 
 
 ## How it works
 
-Four layers:
+Five layers:
 
 1. **Canon** — voice, mental models, and the decision checklist. Always loaded.
 2. **Q&A index** — 2,264 real questions, each mapped to a document and line.
 3. **Knowledge files** — concepts, stories, and entities with aliases and source documents.
 4. **Full text** — keyword search over 252 documents, then open the specific passage.
+5. **Live record** — for company, industry, and market questions, dated sources from the web, applied through his filters and kept separate from the archive.
 
 Every answer separates:
 
 - **He said** — a verified quotation, cited to a document and year.
 - **He would say** — his framework applied to your facts, labeled as application.
 - **Not in the record** — an honest gap, followed by the nearest principle.
+- **The record shows** — current facts from outside the archive, each with a source and date, never in his voice.
 
 Popular lines that are *not* in the archive are rejected. The "20 years to build a reputation" quote and "someone's sitting in the shade" quote, for example, do not appear anywhere in the corpus, so the skill will not use them as quotations.
 
@@ -107,6 +112,7 @@ buffett-stack/
 │       ├── canon.md
 │       ├── counsel.md
 │       ├── retrieval.md
+│       ├── market.md
 │       ├── guardrails.md
 │       └── memory.md
 ├── data/
@@ -159,6 +165,8 @@ It checks every cross-reference, every source path, and every quoted story passa
 - First-person simulation, disclosed once at the start of a session.
 - For most people, a low-cost S&P 500 index fund is the honest answer. The skill says so.
 - Family, death, and politics use documented statements only.
+- Live market facts are sourced and dated, never put in his mouth. Filings beat articles; articles beat listicles.
+- Market answers end with a ground-research disclaimer: do the primary research, talk to customers and suppliers, take any single source with a pinch of salt.
 
 ## Example
 
